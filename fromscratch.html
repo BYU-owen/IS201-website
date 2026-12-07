@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mountain Biking | Owen Utley</title>
+    <link rel="stylesheet" href="css/fromscratch.css">
+    <script type="module" src="https://public.tableau.com/javascripts/api/tableau.embedding.3.latest.min.js"></script>
+</head>
+<body id="top">
+    <header class="site-header">
+        <nav class="shell" aria-label="Page navigation">
+            <a class="home-link" href="index.html">Owen Utley</a>
+            <div class="section-links">
+                <a href="#checklist">Ride checklist</a>
+                <a href="#video">Video</a>
+                <a href="#bike-trips">Cycling data</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="shell">
+        <section class="hero" aria-labelledby="page-title">
+            <div class="intro">
+                <h1 id="page-title">Mountain<br>Biking</h1>
+                <p>A dirt trail turns a bike ride into a series of small decisions. Where should you look through a turn? Which line avoids the loose rocks? Learning to read the trail is half the fun.</p>
+                <a class="button" href="#checklist">Plan your first ride</a>
+            </div>
+            <figure>
+                <img src="https://images.unsplash.com/photo-1633707167682-9068729bc84c?auto=format&amp;fit=max&amp;w=1600&amp;q=85" alt="Helmeted mountain biker leaning into a dusty turn in a sunlit forest">
+                <figcaption>Forest singletrack in Stuttgart, Germany. <a href="https://unsplash.com/photos/a-man-riding-a-mountain-bike-through-a-forest-yr22qT5pqw4">Photo by Axel Brunst</a></figcaption>
+            </figure>
+        </section>
+
+        <section class="guide" aria-labelledby="checklist">
+            <div>
+                <h2 id="checklist">First ride checklist</h2>
+                <p>Choose a short loop so you have time to repeat the sections you enjoyed.</p>
+            </div>
+            <ol>
+                <li><strong>Pick a beginner trail.</strong>
+                    <ul>
+                        <li>Check the local trail map, difficulty rating, and closures.</li>
+                        <li>Choose a route with an easy way back to the trailhead.</li>
+                    </ul>
+                </li>
+                <li><strong>Check your bike and pack the basics.</strong>
+                    <ul>
+                        <li>Check your tire pressure and test both brakes before setting out.</li>
+                        <li>Bring a helmet, water, a trail map, and a flat repair kit.</li>
+                    </ul>
+                </li>
+                <li><strong>Practice on easy terrain.</strong>
+                    <ul>
+                        <li>Look toward the exit of the turn and slow down before entering it.</li>
+                        <li>Walk unfamiliar obstacles when you need to and follow posted yield rules.</li>
+                    </ul>
+                </li>
+            </ol>
+        </section>
+
+        <section class="guide" aria-labelledby="video">
+            <div>
+                <h2 id="video">Watch a first ride</h2>
+                <p>Follow two beginners on their first mountain bike outing in REI’s <em>Trailheads</em>.</p>
+            </div>
+            <div>
+                <iframe class="ride-video" src="https://www.youtube-nocookie.com/embed/c7EXk5fqXAQ"
+                    title="REI Trailheads: Is it your first time mountain biking?"
+                    loading="lazy" referrerpolicy="strict-origin-when-cross-origin"
+                    allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
+                <p><a href="https://www.youtube.com/watch?v=c7EXk5fqXAQ">Watch on YouTube</a></p>
+            </div>
+        </section>
+
+        <section class="guide dashboard" aria-labelledby="bike-trips">
+            <div class="dashboard-intro">
+                <div>
+                    <h2 id="bike-trips">Where cyclists ride</h2>
+                    <p>Explore a map of bike-share trips from MIT’s Massachusetts Avenue station in the Boston area.</p>
+                </div>
+                <p><a href="https://public.tableau.com/app/profile/leonardluz/viz/A4_Luz_Mirkovic/BLUEBikesTripsDashboard">View Leonard Luz’s dashboard on Tableau Public</a></p>
+            </div>
+            <div class="dashboard-view">
+                <tableau-viz src="https://public.tableau.com/views/A4_Luz_Mirkovic/BLUEBikesTripsDashboard"
+                    width="100%" height="650" toolbar="bottom" hide-tabs aria-label="Interactive BLUEBikes trip map">
+                </tableau-viz>
+            </div>
+        </section>
+    </main>
+
+    <footer class="shell">
+        <a href="#top">Back to top</a>
+        <a href="index.html">Back to Owen Utley’s résumé</a>
+        <a class="button" href="webapp.html">Need a laugh? Take a break</a>
+    </footer>
+</body>
+</html>

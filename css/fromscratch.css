@@ -1,0 +1,80 @@
+:root {
+    color-scheme: dark;
+    --ground: #14251c;
+    --text: #f7f2e4;
+    --muted: #d0d9c9;
+    --accent: #e8c477;
+    --line: #455849;
+    font-family: system-ui, sans-serif;
+    background-color: var(--ground);
+    color: var(--text);
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; line-height: 1.6; }
+a { color: var(--accent); text-underline-offset: .2em; }
+a:hover { color: var(--text); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+.shell { width: min(72rem, 100% - 2.5rem); margin-inline: auto; }
+.site-header { border-bottom: 1px solid var(--line); }
+
+nav, .section-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .6rem 1.5rem;
+}
+
+nav { justify-content: space-between; padding-block: 1rem; }
+.home-link { color: var(--text); font-weight: 700; }
+.hero, .guide { display: grid; gap: clamp(1.5rem, 5vw, 4rem); }
+
+.hero {
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+    align-items: center;
+    padding-block: clamp(2.5rem, 7vw, 5rem);
+}
+
+h1, h2 { margin: 0; font-family: Georgia, serif; line-height: 1; }
+h1 { font-size: clamp(3.5rem, 8vw, 7rem); letter-spacing: -.06em; }
+h2 { font-size: clamp(2rem, 4vw, 3rem); }
+p { color: var(--muted); }
+.intro p { max-width: 37ch; font-size: 1.1rem; }
+
+.button {
+    display: inline-block;
+    padding: .65rem 1rem;
+    background: var(--accent);
+    color: var(--ground);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.button:hover { color: var(--ground); background: var(--text); }
+figure { margin: 0; }
+img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+figcaption { margin-top: .5rem; color: var(--muted); font-size: .875rem; }
+
+.guide {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+    padding-block: 2.5rem;
+    border-top: 1px solid var(--line);
+}
+
+ol, ul { padding-left: 1.4rem; }
+ol { margin: 0; }
+ol > li + li { margin-top: 1rem; }
+ul { margin-top: .3rem; color: var(--muted); }
+li::marker { color: var(--accent); }
+.ride-video { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; background: #09120d; }
+.dashboard { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+.dashboard-intro, footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .5rem 1rem; }
+.dashboard-intro p { margin-bottom: 0; }
+.dashboard-view { overflow: auto; border: 1px solid var(--line); background: #09120d; }
+tableau-viz { display: block; min-height: 650px; }
+footer { padding-block: 1.5rem; border-top: 1px solid var(--line); }
+
+@media (max-width: 720px) {
+    .hero, .guide { grid-template-columns: 1fr; }
+}

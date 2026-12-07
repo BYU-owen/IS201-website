@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Last Laugh | Joke Game</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: system-ui, sans-serif;
+      background: #171329;
+      color: #fff7ef;
+      --gold: #ffd275;
+      --muted: #d2c9e3;
+      --border: #5e4a78;
+    }
+
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      background: radial-gradient(ellipse at top, #4d2859, transparent 65%),
+        linear-gradient(150deg, #241636, #151327);
+    }
+
+    main { width: min(100% - 2rem, 44rem); margin: auto; padding: 3rem 0; }
+    header { text-align: center; margin-bottom: 2rem; }
+
+    h1 {
+      color: var(--gold);
+      font: 700 clamp(3rem, 10vw, 6rem)/.95 Georgia, serif;
+      letter-spacing: -.06em;
+      margin: 0;
+    }
+
+    h2 { font-size: 1.1rem; margin: 0; }
+    p { line-height: 1.55; margin: .65rem 0 0; }
+    header p, .note { color: var(--muted); }
+
+    .scoreboard, .ratings {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: .75rem;
+    }
+
+    .scoreboard { margin-bottom: 1rem; }
+
+    .scoreboard div, .ratings div {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: .4rem;
+      padding: .75rem 1rem;
+      background: #241b37;
+      border: 1px solid var(--border);
+      border-radius: .75rem;
+    }
+
+    strong { color: var(--gold); white-space: nowrap; }
+
+    .panel {
+      padding: clamp(1rem, 4vw, 2rem);
+      border: 1px solid var(--border);
+      border-radius: 1.25rem;
+      background: #21182f;
+      box-shadow: 0 1rem 3rem #100b1c80;
+    }
+
+    .panel + .panel { margin-top: 1rem; }
+    #round { color: var(--gold); margin-bottom: 1rem; }
+
+    blockquote {
+      margin: .6rem 0 1.5rem;
+      padding: .75rem 1rem;
+      border-left: .2rem solid var(--gold);
+      background: #302242;
+      font: 1.25rem/1.5 Georgia, serif;
+    }
+
+    label { display: block; font-weight: 700; }
+    textarea {
+      display: block;
+      width: 100%;
+      min-height: 7rem;
+      margin-top: .5rem;
+      padding: .8rem;
+      resize: vertical;
+      border: 1px solid var(--border);
+      border-radius: .7rem;
+      background: #161123;
+      color: inherit;
+      font: inherit;
+    }
+
+    button {
+      margin-top: 1rem;
+      padding: .75rem 1.1rem;
+      border: 0;
+      border-radius: .65rem;
+      background: var(--gold);
+      color: #231830;
+      font: inherit;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    button:hover { background: #ffe3a4; }
+    :focus-visible { outline: 3px solid #f7a7e4; outline-offset: 3px; }
+    .note { font-size: .9rem; }
+    .ratings { margin-top: .75rem; }
+    #error { color: #ffc1d2; }
+
+    .check {
+      margin: 1.25rem 0;
+      padding: 1.25rem;
+      border: 3px double #735626;
+      background: #fff5d9;
+      color: #342246;
+    }
+
+    .check strong {
+      display: block;
+      color: inherit;
+      font: 700 clamp(2rem, 8vw, 4rem) Georgia, serif;
+    }
+
+    dialog { width: min(100% - 2rem, 28rem); color: inherit; }
+    dialog::backdrop { background: #100b1cd9; }
+
+    .return-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: .5rem 1.5rem;
+      padding: 0 1rem 2rem;
+    }
+
+    .return-links a { color: var(--gold); text-underline-offset: .2em; }
+
+    @media (max-width: 370px) {
+      .ratings div { align-items: flex-start; flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <main id="game">
+    <header>
+      <h1>The Last Laugh</h1>
+      <p>Go joke for joke with the computer. First to win two rounds gets a $100,000 prize check.</p>
+    </header>
+
+    <div class="scoreboard" aria-label="Rounds won">
+      <div>You <strong id="player-wins">0</strong></div>
+      <div>Computer <strong id="computer-wins">0</strong></div>
+    </div>
+
+    <section class="panel" aria-labelledby="round">
+      <h2 id="round" tabindex="-1">Round 1 of 3</h2>
+      <div id="prompt">
+        <h2>Computer’s joke</h2>
+        <blockquote id="computer-joke"></blockquote>
+      </div>
+
+      <form id="joke-form">
+        <label for="player-joke">Your joke</label>
+        <textarea id="player-joke" maxlength="600" required placeholder="Type your setup and punchline…"></textarea>
+        <p class="note">The computer scores both jokes from 1 to 10 using clues like wordplay and punchline structure.</p>
+        <p id="error" role="alert" hidden>Enter a joke before submitting.</p>
+        <button type="submit">Judge both jokes</button>
+      </form>
+
+      <div id="result" hidden>
+        <div aria-live="polite">
+          <h2 id="round-result" tabindex="-1"></h2>
+          <div class="ratings">
+            <div>Your joke <strong id="player-rating"></strong></div>
+            <div>Computer’s joke <strong id="computer-rating"></strong></div>
+          </div>
+        </div>
+        <button id="next-round" type="button">Next round</button>
+      </div>
+    </section>
+
+    <section class="panel" id="prize" aria-labelledby="match-result" hidden>
+      <h2 id="match-result" tabindex="-1"></h2>
+      <p id="prize-label"></p>
+      <button id="claim-prize" type="button">Claim $100,000</button>
+    </section>
+  </main>
+
+  <main id="prize-screen" hidden>
+    <section class="panel" aria-labelledby="check-title">
+      <h2 id="check-title" tabindex="-1">Prize check</h2>
+      <div class="check">
+        <p>Pay to <span id="payee"></span></p>
+        <strong>$100,000</strong>
+        <p>Novelty check · No cash value</p>
+      </div>
+      <button id="play-again" type="button">Play again</button>
+    </section>
+  </main>
+
+  <nav class="return-links" aria-label="Return links">
+    <a href="index.html">Back to résumé</a>
+    <a href="fromscratch.html">Back to mountain biking</a>
+  </nav>
+
+  <dialog class="panel" id="prank" aria-labelledby="prank-title" aria-describedby="prank-message">
+    <h2 id="prank-title">The computer got the last laugh!</h2>
+    <p id="prank-message">The $100,000 check was the last joke.</p>
+    <form method="dialog">
+      <button autofocus>Got it</button>
+    </form>
+  </dialog>
+
+  <script>
+    const jokes = [
+      "Why did the scarecrow win an award? He was outstanding in his field.",
+      "My calendar got promoted. It had a lot of dates lined up.",
+      "What do you call a bear with no teeth? A gummy bear.",
+      "I told my suitcase we weren't going on vacation. Now I'm dealing with emotional baggage.",
+      "Why did the bicycle fall over? It was two-tired.",
+      "I bought a book about glue. I couldn't put it down.",
+      "Why did the picture go to jail? It was framed.",
+      "My neighbor's ladder moved away. I guess it wanted to take the next step."
+    ];
+
+    const get = (id) => document.getElementById(id);
+    const form = get("joke-form");
+    const input = get("player-joke");
+    const result = get("result");
+    const prize = get("prize");
+    const game = get("game");
+    const prizeScreen = get("prize-screen");
+    const prank = get("prank");
+    const next = get("next-round");
+
+    let deck = [];
+    let computerJoke = "";
+    let playerWins = 0;
+    let computerWins = 0;
+    let finished = false;
+
+    function drawJoke() {
+      if (deck.length === 0) deck = [...jokes];
+      const index = Math.floor(Math.random() * deck.length);
+      return deck.splice(index, 1)[0];
+    }
+
+    function scoreJoke(joke) {
+      const normalized = joke.toLowerCase().replace(/\s+/g, " ").trim();
+      const words = normalized.match(/[\p{L}\p{N}]+/gu) || [];
+      if (words.length < 2) return 1;
+
+      let score = 2;
+      if (words.length >= 6 && words.length <= 45) score += 2;
+      if (/[?!\n]|[.!]\s+\S/.test(joke)) score += 2;
+      if (/\b(because|but|now|guess|turns out|what do you call)\b/.test(normalized) ||
+          /\b\w+-\w+\b/.test(normalized)) score += 1;
+      if (new Set(words).size / words.length >= .75) score += 1;
+
+      // Give different punchlines a small, repeatable variation in the judge's taste.
+      let fingerprint = 0;
+      for (const character of normalized) {
+        fingerprint = (Math.imul(fingerprint, 31) + character.codePointAt(0)) >>> 0;
+      }
+      return Math.min(10, score + fingerprint % 3);
+    }
+
+    function startRound(focusHeading = true) {
+      computerJoke = drawJoke();
+      get("round").textContent = `Round ${playerWins + computerWins + 1} of 3`;
+      get("computer-joke").textContent = computerJoke;
+      get("error").hidden = true;
+      result.hidden = true;
+      form.reset();
+      form.hidden = false;
+      if (focusHeading) get("round").focus();
+    }
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (finished || form.hidden) return;
+
+      const joke = input.value.trim();
+      if (!joke) {
+        get("error").hidden = false;
+        input.focus();
+        return;
+      }
+
+      const playerScore = scoreJoke(joke);
+      const computerScore = scoreJoke(computerJoke);
+      let announcement = "Tie! Replay this round with a new joke.";
+
+      if (playerScore > computerScore) {
+        playerWins += 1;
+        announcement = "You win this round!";
+      } else if (computerScore > playerScore) {
+        computerWins += 1;
+        announcement = "The computer wins this round.";
+      }
+
+      get("player-wins").textContent = playerWins;
+      get("computer-wins").textContent = computerWins;
+      get("player-rating").textContent = `${playerScore}/10`;
+      get("computer-rating").textContent = `${computerScore}/10`;
+      get("round-result").textContent = announcement;
+      form.hidden = true;
+      result.hidden = false;
+
+      finished = playerWins === 2 || computerWins === 2;
+      next.hidden = finished;
+      if (finished) {
+        const playerWon = playerWins === 2;
+        get("match-result").textContent = playerWon ? "You win the match!" : "The computer wins the match!";
+        get("prize-label").textContent = playerWon ? "Your $100,000 check is ready to claim." : "The computer won the $100,000 check. Claim it to see the prize.";
+        prize.hidden = false;
+        get("match-result").focus();
+      } else {
+        next.textContent = playerScore === computerScore ? "Replay round" : "Next round";
+        get("round-result").focus();
+      }
+    });
+
+    input.addEventListener("input", () => { get("error").hidden = true; });
+    next.addEventListener("click", () => startRound());
+    get("claim-prize").addEventListener("click", () => {
+      get("payee").textContent = playerWins === 2 ? "You" : "The computer";
+      game.hidden = true;
+      prizeScreen.hidden = false;
+      prank.showModal();
+    });
+    prank.addEventListener("close", () => get("check-title").focus());
+
+    get("play-again").addEventListener("click", () => {
+      playerWins = 0;
+      computerWins = 0;
+      finished = false;
+      get("player-wins").textContent = 0;
+      get("computer-wins").textContent = 0;
+      prize.hidden = true;
+      prizeScreen.hidden = true;
+      game.hidden = false;
+      startRound();
+    });
+
+    startRound(false);
+  </script>
+</body>
+</html>
